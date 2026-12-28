@@ -8,3 +8,5 @@
 backups/
 node_modules/
 .claude/
+.wrangler/
+node_modules/

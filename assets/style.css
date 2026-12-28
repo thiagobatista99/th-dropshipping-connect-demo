@@ -158,3 +158,11 @@ input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 2px 
   .codebox { flex-direction: column; }
   body { font-size: 14px; }
 }
+
+/* Páginas de texto (privacidade, termos) */
+.doc { max-width: 760px; margin: 40px auto; }
+.doc h1 { font-size: 28px; margin-bottom: 16px; }
+.doc h2 { font-size: 18px; margin: 24px 0 8px; color: var(--brand-300); }
+.doc p, .doc li { color: var(--text); }
+.doc ul { padding-left: 20px; display: grid; gap: 4px; }
+.foot a { color: var(--muted); }
