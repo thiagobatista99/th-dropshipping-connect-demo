@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>TH Dropshipping Connect — Demonstração</title>
+  <meta name="description" content="Demonstração visual do TH Dropshipping Connect, plataforma de gestão e automação de comércio eletrônico. Dados fictícios.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="demo-bar" role="note"><strong>DEMONSTRAÇÃO</strong> · todos os dados desta página são fictícios · nenhuma operação real é feita aqui</div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#inicio"><img src="assets/logo.svg" alt="" width="36" height="36"><span>TH Dropshipping <b>Connect</b></span></a>
+      <nav aria-label="Seções">
+        <a href="#catalogo">Catálogo</a><a href="#anuncios">Anúncios</a><a href="#precificacao">Precificação</a><a href="#estoque">Estoque</a><a href="#mercadolivre">Mercado Livre</a><a href="#painel">Painel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="wrap hero-in">
+        <div>
+          <p class="eyebrow">Gestão comercial e automação de e-commerce</p>
+          <h1>TH Dropshipping Connect</h1>
+          <p class="lead">Plataforma de gestão e automação de comércio eletrônico.</p>
+          <p>Sistema desenvolvido para auxiliar vendedores no gerenciamento de catálogo, anúncios, preços, estoque, vendas e integrações com marketplaces, incluindo o Mercado Livre.</p>
+          <p class="muted">O objetivo é concentrar a operação do vendedor num só lugar: organizar os produtos dos fornecedores, calcular preços com margem real, preparar anúncios, acompanhar estoque e pedidos e evitar vender o que não está disponível.</p>
+          <div class="hero-cta"><a class="btn primary" href="#catalogo">Ver a demonstração</a><a class="btn ghost" href="#mercadolivre">Sobre a integração</a></div>
+        </div>
+        <ul class="pillars" aria-label="Princípios">
+          <li><span class="ic">◆</span><div><b>Catálogo central</b><br><span class="muted">produtos, fornecedores, imagens e histórico</span></div></li>
+          <li><span class="ic">◆</span><div><b>Margem sobre o preço de venda</b><br><span class="muted">comissões, taxas, frete e impostos no cálculo</span></div></li>
+          <li><span class="ic">◆</span><div><b>Estoque confirmado</b><br><span class="muted">estoque desconhecido nunca é anunciado</span></div></li>
+          <li><span class="ic">◆</span><div><b>APIs oficiais</b><br><span class="muted">publicação só com a conta autorizada pelo vendedor</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="catalogo" class="wrap sec">
+      <div class="sec-head"><h2>Catálogo de produtos</h2><span class="tag">DEMONSTRAÇÃO</span></div>
+      <p class="muted">Produtos fictícios. Custo, preço, margem e estoque são exemplos calculados com uma regra de preço de demonstração.</p>
+      <div class="filters">
+        <button class="chip on" data-filter="todos">Todos</button>
+        <button class="chip" data-filter="pronto">Prontos para publicar</button>
+        <button class="chip" data-filter="alerta">Com alerta</button>
+        <button class="chip" data-filter="indisponivel">Indisponíveis</button>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section id="anuncios" class="wrap sec">
+      <div class="sec-head"><h2>Gestão de anúncios</h2><span class="tag">DEMONSTRAÇÃO</span></div>
+      <p class="muted">Cadastro, edição e preparação de anúncios por marketplace. As alterações abaixo ficam só nesta tela e não são salvas nem enviadas a lugar nenhum.</p>
+      <div class="editor card">
+        <div class="ed-form">
+          <label>Produto
+            <select id="ed-prod"></select></label>
+          <label><span>Título do anúncio <span class="muted" id="ed-count"></span></span>
+            <input id="ed-title" maxlength="120" autocomplete="off"></label>
+          <label>Preço de venda (R$)
+            <input id="ed-price" type="number" min="1" step="0.01"></label>
+          <label>Status
+            <select id="ed-status">
+              <option value="rascunho">Em preparação</option>
+              <option value="pronto">Pronto para publicar</option>
+              <option value="pausado">Pausado</option>
+            </select></label>
+          <p class="note">Nesta demonstração não existe botão de publicar. No sistema instalado, a publicação acontece pela API oficial de cada marketplace e só depois que o vendedor autoriza a própria conta.</p>
+        </div>
+        <div class="ed-side">
+          <div class="tabs" role="tablist">
+            <button role="tab" class="tab on" data-ch="mercadolivre">Mercado Livre</button>
+            <button role="tab" class="tab" data-ch="shopee">Shopee</button>
+            <button role="tab" class="tab" data-ch="tiktok">TikTok Shop</button>
+          </div>
+          <div id="ed-checks" class="checks"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="precificacao" class="wrap sec">
+      <div class="sec-head"><h2>Precificação</h2><span class="tag">SIMULAÇÃO</span></div>
+      <p class="muted">A margem é calculada sobre o preço de venda, não sobre o custo. Altere os valores para ver o efeito.</p>
+      <div class="pricing card">
+        <form id="calc" class="calc">
+          <label>Custo do fornecedor (R$)<input name="cost" type="number" step="0.01" min="0" value="35"></label>
+          <label>Frete pago pelo vendedor (R$)<input name="ship" type="number" step="0.01" min="0" value="0"></label>
+          <label>Embalagem (R$)<input name="pack" type="number" step="0.01" min="0" value="2"></label>
+          <label>Taxa fixa por venda (R$)<input name="fixed" type="number" step="0.01" min="0" value="6.5"></label>
+          <label>Comissão do marketplace (%)<input name="comm" type="number" step="0.1" min="0" max="90" value="14"></label>
+          <label>Impostos (%)<input name="tax" type="number" step="0.1" min="0" max="90" value="6"></label>
+          <label>Margem mínima (%)<input name="min" type="number" step="0.1" min="0" max="90" value="20"></label>
+          <label>Preço de venda pretendido (R$)<input name="price" type="number" step="0.01" min="0" value="69.9"></label>
+        </form>
+        <div class="calc-out" aria-live="polite">
+          <dl id="calc-res"></dl>
+          <div id="calc-alert"></div>
+          <p class="formula">Preço mínimo = (custo + frete + embalagem + taxa fixa) ÷ (1 − comissão − impostos − margem mínima)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="estoque" class="wrap sec">
+      <div class="sec-head"><h2>Controle de estoque</h2><span class="tag">SIMULAÇÃO</span></div>
+      <p class="muted">Use “Simular venda” para ver o que acontece quando o estoque acaba: no sistema, o anúncio é pausado antes que alguém compre um produto indisponível.</p>
+      <div class="card table-wrap">
+        <table class="table">
+          <thead><tr><th>Produto</th><th class="num">Estoque</th><th>Situação</th><th>Ação do sistema</th><th></th></tr></thead>
+          <tbody id="stock"></tbody>
+        </table>
+      </div>
+      <div id="stock-alerts" class="alerts"></div>
+    </section>
+
+    <section id="mercadolivre" class="wrap sec">
+      <div class="sec-head"><h2>Integração com o Mercado Livre</h2></div>
+      <div class="ml card">
+        <p>O TH Dropshipping Connect foi desenvolvido para se integrar à <b>API oficial do Mercado Livre</b>, usando o fluxo de autorização OAuth 2.0 oferecido pela plataforma. Com a conta autorizada, o sistema instalado pelo vendedor pode publicar e atualizar anúncios, ajustar preço e estoque, pausar ou encerrar anúncios e consultar pedidos.</p>
+        <ul class="facts">
+          <li><b>Depende da autorização do vendedor.</b> Nenhum anúncio é criado ou alterado sem que o titular da conta autorize o aplicativo na página oficial do Mercado Livre.</li>
+          <li><b>Cada instalação usa credenciais próprias.</b> O vendedor cadastra o próprio aplicativo no Mercado Livre Developers. As credenciais ficam cifradas no computador dele e nunca aparecem em páginas públicas.</li>
+          <li><b>A publicação real depende da configuração do usuário:</b> conta conectada, regra de preço do canal, estoque confirmado e produto aprovado.</li>
+          <li><b>Esta página é apenas uma demonstração visual.</b> Ela não se conecta ao Mercado Livre, não tem login, não guarda dados e não publica nada.</li>
+        </ul>
+        <p class="muted">Endereço de retorno da autorização: <code id="return-url">/retorno/</code>. Essa página apenas exibe, no próprio navegador, o código de autorização devolvido pelo Mercado Livre, para o vendedor copiar e colar no sistema instalado no computador dele. O código não é enviado a nenhum servidor.</p>
+      </div>
+    </section>
+
+    <section id="painel" class="wrap sec">
+      <div class="sec-head"><h2>Painel</h2><span class="tag">DEMONSTRAÇÃO</span></div>
+      <p class="muted">Indicadores calculados sobre os produtos e pedidos fictícios desta página.</p>
+      <div id="kpis" class="kpis"></div>
+      <div class="dash">
+        <div class="card">
+          <h3>Margem simulada por produto</h3>
+          <div id="bars" class="bars"></div>
+        </div>
+        <div class="card">
+          <h3>Pedidos demonstrativos</h3>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Pedido</th><th>Produto</th><th class="num">Valor</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap sec">
+      <div class="card privacy">
+        <h2>Privacidade</h2>
+        <p>Esta página não usa cookies, não tem formulários de cadastro, não carrega scripts de terceiros e não coleta dados de quem a visita. O TH Dropshipping Connect roda no computador do próprio vendedor; os dados de produtos, pedidos e credenciais ficam lá, e não nesta página.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">TH Dropshipping Connect · página de demonstração com dados fictícios · não é afiliada ao Mercado Livre, Shopee ou TikTok</div>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

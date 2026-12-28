@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Autorização — TH Dropshipping Connect</title>
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="36" height="36"><span>TH Dropshipping <b>Connect</b></span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="card ret">
+      <h1 id="ret-title">Retorno da autorização</h1>
+
+      <div id="ret-code" hidden>
+        <p>O Mercado Livre devolveu o código de autorização abaixo. Ele aparece só neste navegador: esta página não envia o código a nenhum servidor.</p>
+        <div class="codebox">
+          <input id="code" readonly aria-label="Código de autorização">
+          <button id="copy" class="btn primary" type="button">Copiar</button>
+        </div>
+        <ol>
+          <li>Volte ao TH Dropshipping Connect instalado no seu computador, em <b>Marketplaces → Autorizar conta</b>.</li>
+          <li>Cole o código no campo <b>Código de autorização (code)</b> e confirme.</li>
+          <li>O código vale por poucos minutos e só pode ser usado uma vez. Se expirar, inicie a autorização de novo.</li>
+        </ol>
+        <p class="muted small">Não compartilhe este código com ninguém.</p>
+      </div>
+
+      <div id="ret-error" hidden>
+        <div class="alert red"><b>A autorização não foi concluída.</b> <span id="err-msg"></span></div>
+        <p>Inicie a vinculação de novo pelo sistema instalado no seu computador.</p>
+      </div>
+
+      <div id="ret-empty">
+        <p>Este é o endereço de retorno usado pelo TH Dropshipping Connect na autorização de contas do Mercado Livre.</p>
+        <p class="muted">Ele só mostra algo quando o Mercado Livre redireciona para cá depois que o vendedor autoriza o aplicativo. Nenhum dado é coletado ou armazenado por esta página.</p>
+      </div>
+
+      <p><a href="../">Ver a demonstração do sistema</a></p>
+    </div>
+  </main>
+  <script src="../assets/retorno.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Nada privado entra neste repositório público.
+.env
+.env.*
+*.dump
+*.sql
+*.key
+*.pem
+backups/
+node_modules/
+.claude/
